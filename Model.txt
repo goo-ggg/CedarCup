@@ -1,0 +1,86 @@
+﻿Cedar Cup  |  2025  |  EGP
+Simulated dataset for a fictional business.
+
+One ticket per row, with one main menu item and an optional pastry add-on. Gross profit deducts ingredients and packaging. Fast service means preparation within six minutes.
+
+Report pages
+
+1. Store overview
+Sales include pastry add-ons. Gross margin accounts for ingredients and packaging.
+Available filters include Quarter, Store, Service.
+
+2. Menu performance
+Each ticket has one main drink type. Sales and profit include any pastry sold with it.
+Available filters include Quarter, Store, Category.
+
+3. Rush hours
+A slow order takes more than six minutes to prepare. Hourly groups use the ticket opening time.
+Available filters include Quarter, Store, Service.
+
+Excel tables
+Tickets          26,400 rows    13 columns
+Dates               365 rows     7 columns
+Menu                 14 rows     5 columns
+Stores                3 rows     3 columns
+Hours                16 rows     4 columns
+
+Relationships
+The filter flows from the dimension (1) to the transaction table (*).
+Dates[DayKey]  (1)  →  (*)  Tickets[DayKey]
+Menu[ItemKey]  (1)  →  (*)  Tickets[ItemKey]
+Stores[StoreKey]  (1)  →  (*)  Tickets[StoreKey]
+Hours[HourKey]  (1)  →  (*)  Tickets[HourKey]
+
+Sort order
+Dates[Month] ordered by [MonthNo]
+Dates[Weekday] ordered by [DayNo]
+Hours[Daypart] ordered by [PartNo]
+
+DAX measures and full-year results
+
+Orders = COUNTROWS('Tickets')
+2025  |  26,400
+
+Drinks = SUM('Tickets'[Cups])
+2025  |  37,626
+
+Sales = SUM('Tickets'[SaleAmount])
+2025  |  4,057,590 EGP
+
+Food cost = SUM('Tickets'[CostAmount])
+2025  |  1,600,036 EGP
+
+Gross profit = [Sales] - [Food cost]
+2025  |  2,457,554 EGP
+
+Gross margin = DIVIDE([Gross profit], [Sales])
+2025  |  60.6%
+
+Avg ticket = DIVIDE([Sales], [Orders])
+2025  |  153.7 EGP
+
+Pastries = SUM('Tickets'[Pastry])
+2025  |  7,784
+
+Pastry rate = DIVIDE([Pastries], [Orders])
+2025  |  29.5%
+Share of orders with an extra pastry.
+
+Drinks per order = DIVIDE([Drinks], [Orders])
+2025  |  1.43
+
+Fast orders = SUM('Tickets'[WithinSix])
+2025  |  18,905
+
+Within 6 min = DIVIDE([Fast orders], [Orders])
+2025  |  71.6%
+Share of tickets ready in six minutes or less.
+
+Avg prep = AVERAGE('Tickets'[PrepMinutes])
+2025  |  5.40
+
+Slow orders = [Orders] - [Fast orders]
+2025  |  7,495
+
+Profit per order = DIVIDE([Gross profit], [Orders])
+2025  |  93.1 EGP
